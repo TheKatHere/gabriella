@@ -65,6 +65,7 @@ module.exports = {
     "Ask the cloud model to generate a funny 3-panel comic in the style of Garfield.",
   async execute({ message, args }) {
     const features = loadFeatures();
+    if (features["disable-ai"]) return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");
     if (!features["smart-ai"]) return message.reply("no smart ai for now");
 
     if (cooldowns.has(message.author.id)) {

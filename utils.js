@@ -1,4 +1,7 @@
 const { Filter } = require("glin-profanity");
+const { client } = require("./index.js")
+const { Chalk } = require("chalk");
+const customChalk = new Chalk({ level: 1 });
 
 /**
  * @param {import("discord.js").Message | null | undefined} message
@@ -62,11 +65,42 @@ class Semaphore {
   }
 }
 
+/**
+ * @param {string} mode "info", "warn", "err", "fatal" PLUS "", "reload", "ai", "local", "fun", "admin"
+ * @param {string} text "any"
+ * @returns {void} nothing; instead logs text to console with colours
+ */
+function logButFancy(mode, text) {
+  const totalSeconds = client.uptime / 1000.0;
+  const loggedButFancy =
+    mode.endsWith("reload") ? customChalk.bold.yellow :
+      mode.endsWith("ai") ? customChalk.bold.magenta :
+        mode.endsWith("local") ? customChalk.bold.blue :
+          mode.endsWith("fun") ? customChalk.bold.green :
+            mode.endsWith("admin") ? customChalk.bold.red :
+              customChalk.bold.cyan;
+
+  const pfx = customChalk.bold.white(" [ ") + loggedButFancy(totalSeconds) + customChalk.bold.white(" ] ");
+  if (mode.startsWith("info")) console.log(
+    pfx + customChalk.white(" " + text)
+  );
+  else if (mode.startsWith("warn")) console.log(
+    pfx + customChalk.yellow(" " + text)
+  );
+  else if (mode.startsWith("err")) console.log(
+    pfx + customChalk.red(" " + text)
+  );
+  else if (mode.startsWith("fatal")) console.log(
+    pfx + customChalk.bgRed(" " + text)
+  );
+}
+
 const ollamaSemaphore = new Semaphore(2);
 
 module.exports = {
   getAttachments,
   hasBadWords,
   random,
+  logButFancy,
   ollamaSemaphore
 };

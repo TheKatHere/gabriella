@@ -1,6 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const { Text, tokenize, parseCommandArgs } = require("../../args.js");
+const { logButFancy } = require("../../utils.js");
 
 function clearCache(modulePath) {
   const resolvedPath = require.resolve(modulePath);
@@ -24,6 +25,11 @@ function clearCommandsCache(dir) {
 
 module.exports = {
   args: [new Text({ rest: true, optional: true })],
+  aliases: [
+    "r",
+    "new-game",
+    "good-game-sir-shall-we-start-another-with-some-new-rules-perchance",
+  ],
   description: "Reload commands and events, optionally run a command after",
   async execute({ message, args, client, config }) {
     try {
@@ -51,16 +57,27 @@ module.exports = {
       // very hardcoded, you probably don't need this
       if (client.user.id === "1455453433565020306") {
         const {
-          interval: oldInterval
+          interval: oldInterval,
         } = require("../../functions/mister-mc-macenstein.js");
         clearInterval(oldInterval);
 
         clearCache("../../functions/mister-mc-macenstein.js");
 
-        const { startInterval } = require("../../functions/mister-mc-macenstein.js");
+        const {
+          startInterval,
+        } = require("../../functions/mister-mc-macenstein.js");
         startInterval();
       }
-
+      logButFancy(
+        "infoadmin",
+        "" +
+          message.author.displayName +
+          " (" +
+          message.author.id +
+          ') has reloaded me with args "' +
+          args +
+          '"',
+      );
       const runInput = args[0];
       if (!runInput) {
         return message.reply("✅ Successfully reloaded commands and events.");
@@ -72,20 +89,21 @@ module.exports = {
       const cmd = commands[cmdName];
 
       if (!cmd) {
-        return message.reply("✅ Reloaded, but command `" + cmdName + "` not found.");
+        return message.reply(
+          "✅ Reloaded, but command `" + cmdName + "` not found.",
+        );
       }
 
       const parsed = parseCommandArgs(cmd.args, tokens.slice(1));
       if (!parsed.ok) {
         return message.reply(
-          "✅ Reloaded, but bad args for `" + cmdName + "`: " + parsed.error
+          "✅ Reloaded, but bad args for `" + cmdName + "`: " + parsed.error,
         );
       }
-
       await cmd.execute({ message, args: parsed.args, client, config });
     } catch (err) {
       console.error(err);
       message.reply("❌ Failed to reload:\n```js\n" + err.message + "\n```");
     }
-  }
+  },
 };

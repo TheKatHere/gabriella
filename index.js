@@ -2,6 +2,7 @@ const { Client, GatewayIntentBits, Partials, Events } = require("discord.js");
 require("./functions/overrides.js");
 const { config } = require("./databases.js");
 
+
 const client = new Client({
   intents: Object.values(GatewayIntentBits),
   partials: Object.values(Partials)
@@ -67,4 +68,4 @@ client.login(config.token);
 process.on("unhandledRejection", console.error);
 process.on("uncaughtException", console.error);
 
-module.exports = { client, reloadEvents };
+module.exports = { reloadEvents, client };

@@ -23,7 +23,21 @@ module.exports = {
 
       const content = message.content.trim();
 
-      const startsWithPrefix = content.startsWith(config.prefix);
+
+      var temp = false;
+      var ref = "";
+      if (Array.isArray(config.prefix)) {
+        config.prefix.forEach(element => {
+          if (content.startsWith(element)) {
+            temp = content.startsWith(element);
+            ref = element;
+          }
+        });
+      }
+      else { temp = content.startsWith(config.prefix); ref = config.prefix; }
+      const startsWithPrefix = temp;
+      const prefixUsed = ref;
+
       const isMentioned = message.mentions.users.has(client.user.id);
       const isDirectMention = message.content.includes(`<@${client.user.id}>`);
 
@@ -48,10 +62,10 @@ module.exports = {
                 .setTitle("Welcome to Gabriel!")
                 .setDescription(
                   "Looks like this is your first time here! You can customize your experience with user settings.\n\n" +
-                    "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
+                  "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
                 )
                 .setFooter({ text: "This message only shows once." });
-              message.author.send({ embeds: [welcomeEmbed] }).catch(() => {});
+              message.author.send({ embeds: [welcomeEmbed] }).catch(() => { });
             }
             const features = loadFeatures();
             const userSettings = message.author.settings;
@@ -83,7 +97,7 @@ module.exports = {
 
       if (!startsWithPrefix) return;
 
-      const afterPrefix = content.slice(config.prefix.length).trim();
+      const afterPrefix = content.slice(prefixUsed.length).trim();
       if (!afterPrefix) return;
 
       const firstSpace = afterPrefix.indexOf(" ");
@@ -134,10 +148,10 @@ module.exports = {
           .setTitle("Welcome to Gabriel!")
           .setDescription(
             "Looks like this is your first time here! You can customize your experience with user settings.\n\n" +
-              "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
+            "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
           )
           .setFooter({ text: "This message only shows once." });
-        message.author.send({ embeds: [welcomeEmbed] }).catch(() => {});
+        message.author.send({ embeds: [welcomeEmbed] }).catch(() => { });
       }
 
       try {

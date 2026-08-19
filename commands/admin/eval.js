@@ -1,6 +1,6 @@
 const { Text } = require("../../args.js");
 const { client } = require("../../index.js");
-const { config } = require("../../utils.js");
+const { config, logButFancy } = require("../../utils.js");
 
 function wrap(text) {
   return "```\n" + text + "\n```";
@@ -11,9 +11,10 @@ module.exports = {
   description: "Secret evil eval",
   extDescription: "Evaluates JavaScript code and returns the result.",
   async execute({ message, args }) {
-    if (!message?.author?.hasBotEvalPerms)
-      return message.reply("you're missing the bot eval permissions");
-
+    if (!message?.author?.hasBotEvalPerms) {
+      logButFancy("erradmin", "" + message.author.displayName + " (" + message.author.id + ") has asked me to evaluate \"" + args + "\" but couldn't lol !");
+      return message.reply("haha no \n-# you're missing the bot eval permissions :shushing_face:");
+    } else logButFancy("warnadmin", "" + message.author.displayName + " (" + message.author.id + ") has asked me to evaluate \"" + args + "\"");
     try {
       const result = eval(args[0] || "");
       message.reply(wrap(result));

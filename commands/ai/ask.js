@@ -4,7 +4,7 @@ const { loadFeatures } = require("../../databases.js");
 const OllamaChat = require("ollama-chatting");
 const { AttachmentBuilder, EmbedBuilder, User } = require("discord.js");
 const path = require("path");
-const { getAttachments, ollamaSemaphore } = require("../../utils.js");
+const { getAttachments, ollamaSemaphore, logButFancy } = require("../../utils.js");
 
 /**
  * @param {User} user
@@ -52,7 +52,9 @@ module.exports = {
   description: "Ask the SUPER SMART AI a question",
   extDescription: "Ask the cloud model a question. You can also attach an image for it to analyze.",
   async execute({ message, args }) {
+    logButFancy("infoai", "" + message.author.displayName + " (" + message.author.id + ") has asked me \"" + args + "\"");
     const features = loadFeatures();
+    if (features["disable-ai"])  { message.react("😨"); return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");}
     if (!features["smart-ai"]) return message.reply("no smart ai for now");
 
     if (cooldowns.has(message.author.id)) {
@@ -106,7 +108,7 @@ module.exports = {
             });
           }
         });
-    } catch {}
+    } catch { }
 
     const userMessage = { role: "user", content: question };
     if (imageBuffers.length > 0) {
@@ -227,7 +229,7 @@ module.exports = {
           callback: async () => {
             const g = message.guild;
             if (!g) return "not in a server";
-            await g.members.fetch().catch(() => {});
+            await g.members.fetch().catch(() => { });
             const all = g.members.cache;
             const online = all.filter(m => m.presence?.status === "online").size;
             const idle = all.filter(m => m.presence?.status === "idle").size;
@@ -275,7 +277,7 @@ module.exports = {
             required: ["emoji"]
           },
           callback: async call => {
-            await message.react(call.function.arguments.emoji).catch(() => {});
+            await message.react(call.function.arguments.emoji).catch(() => { });
             return "success";
           }
         }

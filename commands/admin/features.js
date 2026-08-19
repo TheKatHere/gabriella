@@ -3,6 +3,7 @@ const { loadFeatures, saveFeatures } = require("../../databases.js");
 
 module.exports = {
   args: [new Text({ rest: true, optional: true })],
+  aliases: ["feat", "fts", "f", "list-all-of-the-delicious-features-that-only-admins-can-see-pretty-please"],
   description: "View or toggle bot features",
   extDescription: "View the current bot features, or toggle a feature on or off.",
   async execute({ message, args }) {

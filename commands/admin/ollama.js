@@ -1,6 +1,6 @@
 const { spawn } = require("child_process");
 const { config } = require("../../databases");
-
+const { loadFeatures } = require("../../databases.js");
 const OLLAMA_BIN = config?.ollamaBin ?? false;
 const OLLAMA_HOST = config?.ollamaHost || "http://localhost:11434";
 
@@ -17,6 +17,8 @@ module.exports = {
   description: "Start Ollama if it isn't already running",
   extDescription: "Starts the Ollama server if it isn't already running. This is only needed if you are using the Ollama LLM integration.",
   async execute({ message }) {
+    const features = loadFeatures();
+    if (features["disable-ai"]) return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");
     if (OLLAMA_BIN === false) return await message.reply("ollama bin config is missing");
 
     const reply = await message.reply("checking if ollama is running...");

@@ -25,6 +25,7 @@ module.exports = {
   aliases: ["ai-rap"],
   async execute({ message, args }) {
     const features = loadFeatures();
+    if (features["disable-ai"]) return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");
     if (!features["smart-ai"]) return message.reply("no smart ai for now");
 
     if (cooldowns.has(message.author.id)) {
@@ -118,7 +119,7 @@ module.exports = {
           { encoding: "utf-8" }
         ).trim();
         vocalDuration = parseFloat(probe) || 10;
-      } catch (_) {}
+      } catch (_) { }
 
       const fadeStart = vocalDuration;
       const totalDuration = vocalDuration + 2;
@@ -166,7 +167,7 @@ module.exports = {
         if (fs.existsSync(file)) {
           try {
             fs.unlinkSync(file);
-          } catch (_) {}
+          } catch (_) { }
         }
       }
     }

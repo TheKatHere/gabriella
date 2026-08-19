@@ -13,10 +13,11 @@ const furries = [
 ];
 
 const people = {
+  "942769363134595174": "no thats kat (she's very niche)",
   "790782926785609728": "no, thats ian 🐱",
   "1076297026595201094": "no, thats josh 🧊",
   "462098932571308033": "no, thats jeremy 🧑",
-  "694587798598058004": "no, thats ddededodediamante 💎"
+  "694587798598058004": "no, thats my bro 'mante 💎"
 };
 
 const catEarsSkuIds = [
@@ -51,7 +52,8 @@ module.exports = {
     else if (has("pawz")) message.reply('their username says "pawz" so probably');
     else if (has("protogen")) message.reply('their username says "protogen" so probably');
     else if (has("proto")) message.reply('their username says "proto" so probably');
-    else if (userId === client.user.id) message.reply(":3");
+    else if (userId === client.user.id) message.reply("i'm not a furry >m<");
+    else if (userId === 1535306450057043988) message.reply("yes my brother is a furry");
     else message.reply("i dont know");
   }
 };
