@@ -10,7 +10,11 @@ module.exports = {
   async execute({ message, args }) {
     const [userId] = args;
     const user = await client.users.fetch(userId);
+<<<<<<< HEAD
     logButFancy("warnadmin", message.author.displayName + " (" + message.author.id + ") has \"banned\" "+ user.displayName + " (" + user + ")");
+=======
+    logButFancy("warnadmin", message.author.displayName + " (" + message.author.userId + ") has \"banned\"" + user);
+>>>>>>> a52ffff (Drive-in Theatre)
     await message.reply({
       content: `${user.toString()} is now banned forever permanently 😂 (||Joe king||)`,
       allowedMentions: { parse: [] },

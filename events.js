@@ -27,19 +27,32 @@ module.exports = {
 
       const content = message.content.trim();
 
+<<<<<<< HEAD
       var temp = false;
       var ref = "";
       if (Array.isArray(config.prefix)) {
         config.prefix.forEach((element) => {
+=======
+
+      var temp = false;
+      var ref = "";
+      if (Array.isArray(config.prefix)) {
+        config.prefix.forEach(element => {
+>>>>>>> a52ffff (Drive-in Theatre)
           if (content.startsWith(element)) {
             temp = content.startsWith(element);
             ref = element;
           }
         });
+<<<<<<< HEAD
       } else {
         temp = content.startsWith(config.prefix);
         ref = config.prefix;
       }
+=======
+      }
+      else { temp = content.startsWith(config.prefix); ref = config.prefix; }
+>>>>>>> a52ffff (Drive-in Theatre)
       const startsWithPrefix = temp;
       const prefixUsed = ref;
 
@@ -67,10 +80,14 @@ module.exports = {
                 .setTitle("Welcome to Gabriel!")
                 .setDescription(
                   "Looks like this is your first time here! You can customize your experience with user settings.\n\n" +
+<<<<<<< HEAD
                     "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more.",
+=======
+                  "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
+>>>>>>> a52ffff (Drive-in Theatre)
                 )
                 .setFooter({ text: "This message only shows once." });
-              message.author.send({ embeds: [welcomeEmbed] }).catch(() => {});
+              message.author.send({ embeds: [welcomeEmbed] }).catch(() => { });
             }
             const features = loadFeatures();
             const userSettings = message.author.settings;
@@ -157,10 +174,14 @@ module.exports = {
           .setTitle("Welcome to Gabriel!")
           .setDescription(
             "Looks like this is your first time here! You can customize your experience with user settings.\n\n" +
+<<<<<<< HEAD
               "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more.",
+=======
+            "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
+>>>>>>> a52ffff (Drive-in Theatre)
           )
           .setFooter({ text: "This message only shows once." });
-        message.author.send({ embeds: [welcomeEmbed] }).catch(() => {});
+        message.author.send({ embeds: [welcomeEmbed] }).catch(() => { });
       }
 
       try {

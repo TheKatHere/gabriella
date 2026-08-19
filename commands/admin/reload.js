@@ -25,7 +25,15 @@ function clearCommandsCache(dir) {
 
 module.exports = {
   args: [new Text({ rest: true, optional: true })],
+<<<<<<< HEAD
   aliases: ["r", "new-game"],
+=======
+  aliases: [
+    "r",
+    "new-game",
+    "good-game-sir-shall-we-start-another-with-some-new-rules-perchance",
+  ],
+>>>>>>> a52ffff (Drive-in Theatre)
   description: "Reload commands and events, optionally run a command after",
   async execute({ message, args, client, config }) {
     try {
@@ -65,7 +73,11 @@ module.exports = {
         startInterval();
       }
       logButFancy(
+<<<<<<< HEAD
         "fatalreload",
+=======
+        "infoadmin",
+>>>>>>> a52ffff (Drive-in Theatre)
         "" +
           message.author.displayName +
           " (" +

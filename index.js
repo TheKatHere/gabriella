@@ -4,6 +4,7 @@ const { config } = require("./databases.js");
 const { Chalk } = require("chalk");
 const customChalk = new Chalk({ level: 1 });
 
+
 const client = new Client({
   intents: Object.values(GatewayIntentBits),
   partials: Object.values(Partials)

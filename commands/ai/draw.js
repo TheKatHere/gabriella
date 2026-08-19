@@ -31,7 +31,10 @@ module.exports = {
   extDescription: "Ask the cloud model to draw an image with SVG based on your prompt. You can also attach an image for it to redraw or reimagine.",
   async execute({ message, args }) {
     const features = loadFeatures();
+<<<<<<< HEAD
     logButFancy("infoai", message.author.displayName + " (" + message.author.id + ") wanted a thing drawn with args "+args)
+=======
+>>>>>>> a52ffff (Drive-in Theatre)
     if (features["disable-ai"]) return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");
     if (!features["smart-ai"]) return await message.reply("no smart ai for now");
 

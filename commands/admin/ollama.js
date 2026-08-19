@@ -18,7 +18,10 @@ module.exports = {
   extDescription: "Starts the Ollama server if it isn't already running. This is only needed if you are using the Ollama LLM integration.",
   async execute({ message }) {
     const features = loadFeatures();
+<<<<<<< HEAD
     logButFancy("warnadmin", message.author.displayName + " (" + message.author.id + ") is trying to start Ollama")
+=======
+>>>>>>> a52ffff (Drive-in Theatre)
     if (features["disable-ai"]) return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");
     if (OLLAMA_BIN === false) return await message.reply("ollama bin config is missing");
 
