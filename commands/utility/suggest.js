@@ -1,11 +1,13 @@
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 module.exports = {
   args: [new Text({ rest: true, max: 1000 })],
   description: "Suggest something to add to the bot",
   async execute({ message, args }) {
+    logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") suggested "+args);
     const [suggestion] = args;
 
     const channel = await client.channels.fetch(

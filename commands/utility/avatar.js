@@ -1,12 +1,14 @@
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const { User } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 module.exports = {
   args: [new User({ optional: true })],
   aliases: ["pfp", "profile-picture"],
   description: "Get a user's avatar",
   async execute({ message, args }) {
+      logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") wanted an avatar with args "+args)
     const [userId] = args;
     const user = await client.users.fetch(userId || message.author.id);
 

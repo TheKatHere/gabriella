@@ -1,7 +1,7 @@
 const { AttachmentBuilder, inlineCode } = require("discord.js");
 const { Canvas, Image } = require("skia-canvas");
 const { Text } = require("../../args.js");
-const { getAttachments, random } = require("../../utils.js");
+const { getAttachments, random, logButFancy } = require("../../utils.js");
 
 const effects = {
   contrast: {
@@ -133,6 +133,9 @@ module.exports = {
     `Available effects: ${effectDisplayNames()}`,
   aliases: ["image-effect", "img-effect", "image", "img"],
   async execute({ message, args }) {
+      
+    logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") wanted an image modified with args "+args)
+
     const [rawInput] = args;
     const parts = rawInput ? rawInput.split(/\s+/) : [];
 

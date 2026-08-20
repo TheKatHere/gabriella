@@ -1,10 +1,12 @@
 const { User } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 module.exports = {
   args: [new User({ optional: true })],
   description: "Humble someone",
   async execute({ message, args }) {
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") got humbled with args "+args)
     const [userId] = args;
 
     let targetId;

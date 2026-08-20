@@ -1,14 +1,16 @@
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
-const { random } = require("../../utils.js");
+const { random, logButFancy } = require("../../utils.js");
 
 module.exports = {
   args: [new Text({ rest: true })],
   description: "It's not just X—it's Y",
   aliases: ["ecks-why-sea"],
   execute({ message, args }) {
+          logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") wanted their message xyz-ified ✨🚀 args "+args)
     const [first, second] = args[0].split(", ");
+    
     if (!first || !second)
       return message.reply("are you stupid\nsend me a message with a comma on it");
 

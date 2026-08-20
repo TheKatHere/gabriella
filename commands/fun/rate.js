@@ -1,6 +1,7 @@
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 function fnv1a(str) {
   let hash = 0x811c9dc5;
@@ -18,6 +19,7 @@ module.exports = {
   description: "Rates stuff based on cool math",
   aliases: ["rate-stuff", "rate-thing"],
   execute({ message, args }) {
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") wanted to rate args "+args)
     const [thing] = args;
     const thingy = String(thing).toLowerCase();
     const rating = fnv1a(thingy) % 11;

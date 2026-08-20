@@ -1,6 +1,7 @@
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const { User } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 const furries = [
   "860531746294726736",
@@ -34,6 +35,7 @@ module.exports = {
   aliases: ["is-furry", "furry-detector", "furry-detect", "detect-furry"],
   description: "Detects if a user is a furry with incredible accuracy",
   async execute({ message, args }) {
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") wants to know if someone's a furry with args "+args)
     const [userId] = args;
     const user = await client.users.fetch(userId);
 

@@ -1,0 +1,2 @@
+allowBuilds:
+  skia-canvas: set this to true or false

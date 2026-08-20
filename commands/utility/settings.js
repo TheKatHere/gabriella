@@ -1,4 +1,5 @@
 const { Text } = require("../../args.js");
+const { logButFancy } = require("../../utils.js");
 
 const availableSettings = {
   "hide-from-leaderboard": {
@@ -24,6 +25,7 @@ module.exports = {
     const settings = message.author.settings;
     const input = (args[0] || "").trim();
 
+      logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") is messing with their own settings with args "+args)
     if (!input || input === "list") {
       const lines = Object.entries(settings).map(
         ([name, value]) =>

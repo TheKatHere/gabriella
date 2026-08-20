@@ -1,6 +1,7 @@
 const { EmbedBuilder, AttachmentBuilder, inlineCode } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 const items = JSON.parse(
   '["angry","baffled","bagsundereyes","bandage","beginner","blush","bubblespeech","bubblethought","cat","catface","catsad","checkmark","confused","cowboy","cry","derpy","displeased","dog","dogsad","drool","eagle","fear","fireextinguisher","fishblue","fishred","flagblue","flagred","flagscrossed","flagwhite","frown","glasses","grimacing","grin","grinning","grinningclosedeyes","handopen","handpointingdown","handpointingleft","handpointingright","handpointingup","handraisedback","handraisedfront","handv","handvulcan","headshaking","headshakinghorizontally","headshakingvertically","heartblue","heartbroken","hearteyes","heartgreen","heartgrinning","heartorange","heartred","heartyellow","impfrown","impsmile","innocent","joy","kissing","kissingheart","laptop","lookingaway","mad","markbang","markbangdouble","markquestion","markquestionbang","markquestiondouble","melting","moneymouth","monocle","moonfacefirstquarter","moonfacelastquarter","nauseated","nervous","neutral","neutraldiagonalmouth","noentry","nolittering","nopedestrians","nophones","nopotablewater","pensive","personbald","personbaldfacepalming","personbaldsad","personbaldshocked","personman","personmanfacepalming","personmanredhair","personmansad","personmanshocked","personmanwhitehair","personmanyellowhair","personwoman","personwomanfacepalming","personwomanredhair","personwomansad","personwomanshocked","personwomanwhitehair","personwomanyellowhair","pigeon","pleading","receipt","shocked","sick","sleeping","smile","smileeyebrows","smileupsidedown","smirk","sobbing","star","starshooting","sunglasses","symbolsovermouth","theatermasks","thinking","tongueface","tonguefaceclosedeyes","trapezoid","turtle","vanishing","vomitingface","worried","x","yummy","zany"]'
@@ -12,6 +13,8 @@ module.exports = {
   description: "Gets a random emoji from Demoji",
   async execute({ message, args }) {
     let item;
+
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") pinged demoji with args "+args)
 
     if (args[0] && args[0].trim() != "") {
       if (args[0] === "list") {

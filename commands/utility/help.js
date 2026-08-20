@@ -6,6 +6,7 @@ const {
   inlineCode
 } = require("discord.js");
 const { Text } = require("../../args.js");
+const { logButFancy } = require("../../utils.js");
 
 const helpPages = new Map();
 
@@ -44,6 +45,8 @@ module.exports = {
   buildRow,
   aliases: ["?"],
   async execute({ message, args }) {
+
+    logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") needs help! with args"+args)
     const commands = require("../../commands.js");
     const query = args[0]?.toLowerCase();
 

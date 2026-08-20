@@ -3,7 +3,7 @@ const { Canvas, Image } = require("skia-canvas");
 const { GIFEncoder } = require("gifenc");
 const PowderSim = require("../../functions/powder.js");
 const { Attachment } = require("../../args.js");
-const { random, getAttachments } = require("../../utils.js");
+const { random, getAttachments, logButFancy } = require("../../utils.js");
 
 function perceptualDistance(xr, xg, xb, yr, yg, yb) {
   const dr = xr - yr;
@@ -31,6 +31,7 @@ module.exports = {
   description: "Runs a silly little powder simulator",
   aliases: ["simulate"],
   async execute({ message, args }) {
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") simulating shi with args "+args)
     const scale = 3;
     const maxSize = 250;
     let width = 200;

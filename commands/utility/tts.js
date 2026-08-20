@@ -30,6 +30,7 @@ module.exports = {
   extDescription: `Generates a TTS audio file from the provided text and sends it in the channel.\nFlags: \`-rate\`, \`-pitch\`, \`-volume\`, \`-voice\`\nVoices: ${Object.keys(voiceMap).map(inlineCode).join(", ")}`,
   aliases: ["text-to-speech", "texttospeech", "speak"],
   async execute({ message, args }) {
+    logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") used tts with args "+args)
     const [rawInput] = args;
     const parts = rawInput ? rawInput.split(/\s+/) : [];
 

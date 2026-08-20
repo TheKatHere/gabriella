@@ -1,7 +1,7 @@
 const { AttachmentBuilder } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
-const { random } = require("../../utils.js");
+const { random, logButFancy } = require("../../utils.js");
 const path = require("path");
 
 const randomFrom = arr => arr[random(0, arr.length - 1)];
@@ -11,6 +11,7 @@ module.exports = {
   description: "Create evil fake news",
   aliases: ["fakenews"],
   execute({ message, args }) {
+      logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") wanted fake news with args "+args)
     const people = [
       "Toby Fox", "ddededodediamante", "Jeremy", "Albert Einstein", "Taylor Swift", "Tom Hanks",
       "John", "Triple T", 'Dwayne "The Rock" Johnson', "Michael Jackson", "Emma Watson", "Skibidi Toilet",
@@ -61,7 +62,6 @@ module.exports = {
         files: [new AttachmentBuilder(path.join(__dirname, "../../files/breaking-news.jfif"))]
       });
     }
-
     message.reply({
       content: `${randomFrom(people)} ${randomFrom(happening)} because of ${randomFrom(reason)}.`,
       allowedMentions: { parse: [], repliedUser: true }

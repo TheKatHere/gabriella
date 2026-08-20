@@ -1,7 +1,7 @@
 const { EmbedBuilder, AttachmentBuilder, inlineCode } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
-const { getAttachments } = require("../../utils.js");
+const { getAttachments, logButFancy } = require("../../utils.js");
 const os = require("os");
 const fs = require("fs");
 const path = require("path");
@@ -20,7 +20,7 @@ module.exports = {
     if (activeRequests.has(message.author.id)) {
       return message.reply("shut up and come back later");
     }
-
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") compressing image with args "+args)
     const [level] = args;
     const levels = ["AHHH!!!", "highest", "higher", "high", "medium", "low"];
     const levelConfigs = {

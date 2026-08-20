@@ -5,7 +5,7 @@ const path = require("path");
 const os = require("os");
 const https = require("https");
 const { execFile } = require("child_process");
-const { getAttachments } = require("../../utils.js");
+const { getAttachments, logButFancy } = require("../../utils.js");
 
 function getAtempoFilter(targetSpeed) {
   const filters = [];
@@ -30,7 +30,7 @@ module.exports = {
   extDescription: `Modifies an audio track. You can attach an audio to the message, or reply to a message with an audio.\nFlags: \`-pitch <num>\`, \`-speed <num>\`, \`-reverse\`, \`-muffle\`, \`-bassboost\``,
   async execute({ message, args }) {
     const [rawInput] = args;
-
+    logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") wanted audio modified with args "+args)
     const parts = rawInput ? rawInput.split(/\s+/) : [];
     const flags = {
       pitch: 1.0,

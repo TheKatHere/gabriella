@@ -1,7 +1,7 @@
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
-const { getAttachments } = require("../../utils.js");
+const { getAttachments, logButFancy } = require("../../utils.js");
 const https = require("https");
 const sharp = require("sharp");
 
@@ -12,7 +12,7 @@ module.exports = {
   async execute({ message }) {
     const attachment = (await getAttachments(message))[0];
     if (!attachment) return message.reply("i need an image");
-
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") is compressing image")
     const validTypes = [
       "image/jpeg",
       "image/png",

@@ -6,10 +6,15 @@ const {
   loadFeatures,
   loadUserSettings,
   saveUserSettings,
-  getServerSettings
+  getServerSettings,
 } = require("./databases.js");
 const { client } = require("./index.js");
-const { helpPages, buildEmbed, buildRow } = require("./commands/utility/help.js");
+const {
+  helpPages,
+  buildEmbed,
+  buildRow,
+} = require("./commands/utility/help.js");
+const { logButFancy } = require("./utils.js");
 
 module.exports = {
   [Events.MessageCreate]: {
@@ -18,30 +23,30 @@ module.exports = {
      */
     async execute(message) {
       if (message.author.bot) return;
-
       message.isAdmin = message.author.isBotAdmin;
 
       const content = message.content.trim();
 
-
       var temp = false;
       var ref = "";
       if (Array.isArray(config.prefix)) {
-        config.prefix.forEach(element => {
+        config.prefix.forEach((element) => {
           if (content.startsWith(element)) {
             temp = content.startsWith(element);
             ref = element;
           }
         });
+      } else {
+        temp = content.startsWith(config.prefix);
+        ref = config.prefix;
       }
-      else { temp = content.startsWith(config.prefix); ref = config.prefix; }
       const startsWithPrefix = temp;
       const prefixUsed = ref;
 
       const isMentioned = message.mentions.users.has(client.user.id);
       const isDirectMention = message.content.includes(`<@${client.user.id}>`);
-
       if (isMentioned && !startsWithPrefix) {
+        logButFancy("infoping", `detected message from ${message.author.username}`);
         if (message.reference) {
           const botMsg = await message.channel.messages
             .fetch(message.reference.messageId)
@@ -54,7 +59,7 @@ module.exports = {
                 "hide-from-leaderboard": false,
                 "be-hated": false,
                 "no-reply": false,
-                "no-human": false
+                "no-human": false,
               };
               saveUserSettings(allSettings);
               const welcomeEmbed = new EmbedBuilder()
@@ -62,15 +67,16 @@ module.exports = {
                 .setTitle("Welcome to Gabriel!")
                 .setDescription(
                   "Looks like this is your first time here! You can customize your experience with user settings.\n\n" +
-                  "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
+                    "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more.",
                 )
                 .setFooter({ text: "This message only shows once." });
-              message.author.send({ embeds: [welcomeEmbed] }).catch(() => { });
+              message.author.send({ embeds: [welcomeEmbed] }).catch(() => {});
             }
             const features = loadFeatures();
             const userSettings = message.author.settings;
             const serverDisabled =
-              message.guild && getServerSettings(message.guild.id)["disable-ai"];
+              message.guild &&
+              getServerSettings(message.guild.id)["disable-ai"];
             if (userSettings["no-reply"] !== true && !serverDisabled) {
               if (features["smart-ai"]) {
                 const askCmd = require("./commands/ai/ask.js");
@@ -81,7 +87,7 @@ module.exports = {
                   message,
                   args: [question],
                   client,
-                  config
+                  config,
                 });
               } else {
                 await message.reply("ok");
@@ -92,10 +98,12 @@ module.exports = {
         }
 
         if (!isDirectMention) return;
-        return await message.reply(message.author.isBotAdmin ? "hi" : "what do you want");
+        return await message.reply(
+          message.author.isBotAdmin ? "hi" : "what do you want",
+        );
       }
-
       if (!startsWithPrefix) return;
+      logButFancy("infoping", `detected message from ${message.author.username}`);
 
       const afterPrefix = content.slice(prefixUsed.length).trim();
       if (!afterPrefix) return;
@@ -105,7 +113,8 @@ module.exports = {
         firstSpace === -1 ? afterPrefix : afterPrefix.slice(0, firstSpace)
       ).toLowerCase();
 
-      const rawArgsText = firstSpace === -1 ? "" : afterPrefix.slice(firstSpace + 1);
+      const rawArgsText =
+        firstSpace === -1 ? "" : afterPrefix.slice(firstSpace + 1);
 
       if (!cmdName) return;
 
@@ -131,7 +140,7 @@ module.exports = {
 
       if (!cmd.execute)
         return await message.reply(
-          "the command's execute function is missing for some reason"
+          "the command's execute function is missing for some reason",
         );
 
       const allSettings = loadUserSettings();
@@ -140,7 +149,7 @@ module.exports = {
           "hide-from-leaderboard": false,
           "be-hated": false,
           "no-reply": false,
-          "no-human": false
+          "no-human": false,
         };
         saveUserSettings(allSettings);
         const welcomeEmbed = new EmbedBuilder()
@@ -148,10 +157,10 @@ module.exports = {
           .setTitle("Welcome to Gabriel!")
           .setDescription(
             "Looks like this is your first time here! You can customize your experience with user settings.\n\n" +
-            "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more."
+              "Run `gabriel!settings` to see what's available: hiding from leaderboards, disabling AI replies, and more.",
           )
           .setFooter({ text: "This message only shows once." });
-        message.author.send({ embeds: [welcomeEmbed] }).catch(() => { });
+        message.author.send({ embeds: [welcomeEmbed] }).catch(() => {});
       }
 
       try {
@@ -159,7 +168,7 @@ module.exports = {
           message,
           args: parsed.args,
           client,
-          config
+          config,
         });
       } catch (err) {
         console.error(err);
@@ -168,7 +177,7 @@ module.exports = {
         if (msg.startsWith("Connect Timeout Error")) msg = "AAHHHH!!!!";
         message.reply("error running command:\n```\n" + msg + "\n```");
       }
-    }
+    },
   },
 
   [Events.InteractionCreate]: {
@@ -183,7 +192,10 @@ module.exports = {
       if (!data) return;
 
       if (interaction.user.id !== data.userId) {
-        return interaction.reply({ content: "not your help menu!", ephemeral: true });
+        return interaction.reply({
+          content: "not your help menu!",
+          ephemeral: true,
+        });
       }
 
       if (interaction.customId === "help_prev" && data.pageIndex > 0) {
@@ -199,9 +211,9 @@ module.exports = {
 
       await interaction.update({
         embeds: [buildEmbed(data.pageIndex, data.pages)],
-        components: [buildRow(data.pageIndex, data.pages)]
+        components: [buildRow(data.pageIndex, data.pages)],
       });
-    }
+    },
   },
 
   [Events.MessageReactionAdd]: {
@@ -210,7 +222,8 @@ module.exports = {
      * @param {import("discord.js").User} user
      */
     async execute(reaction, user) {
-      if (user.bot || reaction?.message?.channelId !== config.suggestionChannel) return;
+      if (user.bot || reaction?.message?.channelId !== config.suggestionChannel)
+        return;
 
       if (reaction.partial) await reaction.fetch();
       if (reaction.message.partial) await reaction.message.fetch();
@@ -227,20 +240,26 @@ module.exports = {
       if (!userId) return;
 
       let replyText;
-      if (reaction.emoji.name === "✅") replyText = "your suggestion was accepted ✅";
+      if (reaction.emoji.name === "✅")
+        replyText = "your suggestion was accepted ✅";
       else if (reaction.emoji.name === "❌")
         replyText = "your suggestion was rejected ❌";
-      else if (reaction.emoji.name === "🔪") replyText = "your suggestion was KILLED 🔪";
+      else if (reaction.emoji.name === "🔪")
+        replyText = "your suggestion was KILLED 🔪";
 
       if (!replyText) return;
       replyText += "\n> " + embed.description;
 
       try {
+        logButFancy("infoadmin", `DMing suggestion status to user ${userId}`);
         const targetUser = await client.users.fetch(userId);
         await targetUser.send(replyText);
       } catch {
-        console.warn(`⚠️ couldn't DM suggestion status to user ${userId}`);
+        logButFancy(
+          "erradmin",
+          `⚠️ couldn't DM suggestion status to user ${userId}`,
+        );
       }
-    }
-  }
+    },
+  },
 };

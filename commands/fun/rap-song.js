@@ -7,7 +7,7 @@ const path = require("path");
 const os = require("os");
 const fs = require("fs");
 const { execFile, execSync } = require("child_process");
-const { random } = require("../../utils.js");
+const { random, logButFancy } = require("../../utils.js");
 
 const cooldowns = new Map();
 
@@ -18,6 +18,8 @@ module.exports = {
     "Generates a song using the provided lyrics, then use TTS to create vocals and mix them with a beat. The output is an audio file.",
   aliases: ["rap", "create-song", "tts-rap"],
   async execute({ message, args }) {
+
+      logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") wanted a Rap Song (using TTS) with args "+args)
     if (cooldowns.has(message.author.id)) {
       return message.reply("wait for the current request to finish");
     }

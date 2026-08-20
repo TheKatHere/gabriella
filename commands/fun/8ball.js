@@ -1,6 +1,7 @@
 const { EmbedBuilder, AttachmentBuilder } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 const responses = {
   no: [
@@ -48,6 +49,7 @@ module.exports = {
   aliases: ["predict"],
   description: "It will predict everything you ask it",
   execute({ message }) {
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") asked the 8-ball ")
     const category = pick(["yes", "no", "idk"]);
     const text = pick(responses[category]);
 

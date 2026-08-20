@@ -2,6 +2,7 @@ const Sentiment = require("sentiment");
 const { EmbedBuilder, inlineCode } = require("discord.js");
 const { Text } = require("../../args.js");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 const sentiment = new Sentiment();
 
@@ -11,7 +12,7 @@ module.exports = {
   aliases: ["howami", "sentiment"],
   async execute({ message, args }) {
     const text = args[0]?.trim();
-
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") got their message rated, args "+args)
     let result;
     let label;
     if (text) {

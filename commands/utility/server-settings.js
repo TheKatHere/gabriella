@@ -1,6 +1,7 @@
 const { Text } = require("../../args.js");
 const { PermissionFlagsBits } = require("discord.js");
 const { getServerSettings, setServerSetting } = require("../../databases.js");
+const { logButFancy } = require("../../utils.js");
 
 const availableSettings = {
   "disable-ai": {
@@ -13,6 +14,7 @@ module.exports = {
   args: [new Text({ rest: true, optional: true })],
   description: "View or change the server settings (for admins)",
   async execute({ message, args }) {
+        logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") is doing evil server settings with args "+args)
     if (!message.guild) {
       return message.reply("this command only works in a server");
     }

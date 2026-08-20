@@ -1,4 +1,5 @@
 const { Text, Num, Bool, User, Union } = require("../../args.js");
+const { logButFancy } = require("../../utils.js");
 
 module.exports = {
   args: [],
@@ -9,9 +10,10 @@ module.exports = {
       const response = await fetch("https://api.thecatapi.com/v1/images/search");
       const data = await response.json();
       const catUrl = data[0].url;
-
       await message.reply({ content: catUrl, allowedMentions: { parse: [] } });
+      logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") asked for cat with "+args)
     } catch (err) {
+      logButFancy("errfun", message.author.displayName + " (" + message.author.id + ") asked for cat but it couldn't. args "+args)
       await message.reply({ content: "rip cats failed to load", allowedMentions: { parse: [] } });
     }
   }

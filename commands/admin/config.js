@@ -8,7 +8,7 @@ module.exports = {
   extDescription: "View the bot's current configuration.",
   async execute({ message, args }) {
     const user = i => `<@${i}> (${inlineCode(i)})`;
-
+    logButFancy("warnadmin", message.author.displayName + " (" + message.author.id + ") is viewing the config")
     const content = [];
     content.push(`- prefix: ${inlineCode(config.prefix)}`);
     content.push(`- suggestion channel: <#${config.suggestionChannel}>`);

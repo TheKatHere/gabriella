@@ -4,13 +4,14 @@ const path = require("path");
 const os = require("os");
 const { execSync } = require("child_process");
 const { client } = require("../..");
+const { logButFancy } = require("../../utils");
 
 function getCpuUsage() {
   const cpus = os.cpus();
   let totalIdle = 0;
   let totalTick = 0;
 
-  cpus.forEach(cpu => {
+  cpus.forEach((cpu) => {
     for (const type in cpu.times) {
       totalTick += cpu.times[type];
     }
@@ -21,31 +22,76 @@ function getCpuUsage() {
   const total = totalTick / cpus.length;
   const usage = (((total - idle) / total) * 100).toFixed(1);
 
-  return { usage: `${usage}%`, cores: cpus.length, model: cpus[0].model.trim() };
+  return {
+    usage: `${usage}%`,
+    cores: cpus.length,
+    model: cpus[0].model.trim(),
+  };
 }
 
-/* DISCLAIMER: Made by Artificial Intelligence 😨 */
 function getGpuUsage() {
   try {
     if (os.platform() === "win32") {
+      
+      
+      /* DISCLAIMER: made by Artificial Intelligence 😨 */
+      
+      
       const output = execSync(
         "wmic path win32_videocontroller get name,AdapterRAM /format:csv",
-        { encoding: "utf-8" }
+        { encoding: "utf-8" },
       );
       const lines = output
         .trim()
         .split("\n")
-        .filter(l => l.includes(","));
+        .filter((l) => l.includes(","));
       if (lines.length > 1) {
         const parts = lines[1].split(",");
         const ram = parseInt(parts[1]) || 0;
         const name = parts.slice(2).join(",").trim() || "Unknown GPU";
-        return { name, vram: ram ? `${(ram / 1073741824).toFixed(2)} GB` : "N/A" };
+        return {
+          name,
+          vram: ram ? `${(ram / 1073741824).toFixed(2)} GB` : "N/A",
+        };
       }
     } else if (os.platform() === "linux") {
-      const output = execSync("lspci | grep -i vga", { encoding: "utf-8" });
-      const match = output.match(/: (.+)/);
-      return { name: match ? match[1].trim() : "Unknown GPU", vram: "N/A" };
+      
+      
+      /* this part was instead made by AutoTheKat Intelligence */
+
+
+      const lspci = execSync("lspci | grep -i vga", { encoding: "utf-8" });
+      // this gets the video adapter. output looks like this:
+      // 01:00.0 VGA compatible controller: NVIDIA Corporation AD104 [GeForce RTX 4070] (rev a1)
+      const name = lspci.match(/: (.+)/);
+      // that cleans it up to look like this:
+      // NVIDIA Corporation AD104 [GeForce RTX 4070] (rev a1)
+
+      // Now, we need vram. This is a challenge to do driver-agnostically.
+      var vramcount = 0;
+      const exps = ["K", "M", "G", "T", "P", "E", "Z"];
+      // Output is typically in the form of "512K" under coreutils.
+      // as a little cheat, we can use the index of each of these, 
+      // since they're the power of 1024 that they correspond to.
+      const vramlist = execSync(
+        "lspci -vs " + lspci.substring(0, 7) + ' | grep "\=.*"',
+        { encoding: "utf-8" },
+      )
+        .split("=")
+        .slice(1)
+        .forEach((element) => {
+          element = element.split("]")[0];
+          var c = exps.includes(element.slice(-1))
+            ? 1024 ** exps.indexOf(element.slice(-1)) * element.slice(0, -1)
+            : element.slice(0, -1);
+          vramcount = vramcount < c ? c : vramcount;
+        });
+      return {
+        name: name ? name[1] : "Unknown GPU",
+        vram: vramcount
+          ? `${vramcount / 1024 ** 2} GB`
+          : "idk",
+      };
     }
   } catch {
     return { name: "Unable to detect", vram: "N/A" };
@@ -60,51 +106,87 @@ module.exports = {
     const packagePath = path.join(__dirname, "../../package.json");
     const packages = JSON.parse(fs.readFileSync(packagePath, "utf-8"));
     const { dependencies } = packages;
-
+    logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") wanted to know what i'm all about with args "+args)
     const depList = Object.entries(dependencies)
       .map(
         ([name, version]) =>
-          `- \`${name}\`: v${version.replace("^", "").replace("~", "")}`
+          '`' + `${name}: ${(version + ',')}`+ '`',
       )
       .join("\n");
-
     const cpu = getCpuUsage();
     const gpu = getGpuUsage();
     const memUsed = ((os.totalmem() - os.freemem()) / 1073741824).toFixed(2);
     const memTotal = (os.totalmem() / 1073741824).toFixed(2);
-    const uptime = (os.uptime() / 3600).toFixed(2);
-
+    const uptime = os.uptime();
+    var colour = "";
+    var emoji = "";
+    var osname = "";
+    switch (os.platform()) {
+      case "aix":
+        colour = "Cyan";
+        emoji = "<:bsd:1539772410738515968>";
+        osname = "AIX";
+        break;
+      case "android":
+        colour = "Green";
+        emoji = "<:tux:1539777749827199039>";
+        osname = "Android";
+        break;
+      case "darwin":
+        colour = "Gray";
+        emoji = "<:apl:1539768839732986007>";
+        osname = "Apple macOS";
+        break;
+      case "freebsd":
+        colour = "Red";
+        emoji = "<:bsd:1539772410738515968>";
+        osname = "FreeBSD";
+        break;
+      case "linux":
+        colour = "Orange";
+        emoji = "<:tux:1539777749827199039>";
+        osname = "Linux";
+        break;
+      case "openbsd":
+        colour = "Yellow";
+        emoji = "<:bsd:1539772410738515968>";
+        osname = "OpenBSD"
+        break;
+      case "sunos":
+        colour = "Orange";
+        emoji = "<:bsd:1539772410738515968>";
+        osname = "Solaris"
+        break;
+      case "win32":
+        colour = "Blue";
+        emoji = "<:msw:1539753664363634778>";
+        osname = "Microsoft Windows:r:";
+        break;
+    }
     const embed = new EmbedBuilder()
-      .setTitle("Gabriel Information")
-      .setColor("Yellow")
+      .setTitle("About")
+      .setColor(colour)
       .setFooter({ text: `i'm in about ${client.guilds.cache.size} servers` })
       .addFields(
         {
-          name: "System",
+          name: `**${emoji + " " + osname}** ${os.release()}`,
           value: [
-            `- OS: ${os.platform()} ${os.release()}`,
-            `- Uptime: ${uptime}h`,
-            `- Memory: ${memUsed} / ${memTotal} GB`
+            (`${(osname == "Apple macOS" ? "-# (or other Darwin-based OS)\n" : "\n") }`  
+          + ` **Uptime: ${uptime}s**`),
+            `\`   CPU: ${cpu.model} (${cpu.cores} cores)`.padEnd(62) + '`',
+            `\`   GPU: ${gpu.name}`.padEnd(62) + '`',
+            `\`  VRAM: ${gpu.vram}`.padEnd(62) + '`',
+            `\`Memory: ${memUsed} / ${memTotal} GB`.padEnd(62) + '`'
           ].join("\n"),
-          inline: true
-        },
-        {
-          name: `CPU (${cpu.usage})`,
-          value: `- Model: \`${cpu.model}\`\n- Cores: ${cpu.cores}`,
-          inline: true
-        },
-        {
-          name: "GPU",
-          value: `- Model: \`${gpu.name}\`\n- VRAM: ${gpu.vram}`,
-          inline: true
+          inline: false,
         },
         {
           name: "Dependencies",
-          value: depList || "No dependencies found.",
-          inline: true
-        }
+          value: (depList || "No dependencies found."),
+          inline: true,
+        },
       );
 
     return message.reply({ embeds: [embed] });
-  }
+  },
 };

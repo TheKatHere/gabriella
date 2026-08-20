@@ -1,5 +1,6 @@
 const { Text } = require("../../args.js");
 const { loadFeatures, saveFeatures } = require("../../databases.js");
+const { logButFancy } = require("../../utils.js");
 
 module.exports = {
   args: [new Text({ rest: true, optional: true })],
@@ -9,7 +10,7 @@ module.exports = {
   async execute({ message, args }) {
     const features = loadFeatures();
     const input = (args[0] || "").trim();
-
+    logButFancy("warnadmin", message.author.displayName + " (" + message.author.id + ") is querying my features with args "+args)
     if (!input || input === "list") {
       const lines = Object.entries(features).map(
         ([name, enabled]) => `${enabled ? "✅" : "❌"} \`${name}\``

@@ -3,6 +3,7 @@ const { Text, User } = require("../../args.js");
 const path = require("path");
 const fs = require("fs");
 const { client } = require("../../index.js");
+const { logButFancy } = require("../../utils.js");
 
 const actions = {
   kill: {
@@ -35,8 +36,8 @@ module.exports = {
   args: [new Text({ optional: true }), new User({ optional: true })],
   description: "Do an action to another user or do it by yourself",
   async execute({ message, args }) {
+    logButFancy("infofun", message.author.displayName + " (" + message.author.id + ") did an action args:"+args)
     const [actionName, targetID] = args;
-
     if (!actionName || actionName === "list") {
       const lines = Object.keys(actions).map(key => {
         const caps = [];

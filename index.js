@@ -1,7 +1,8 @@
 const { Client, GatewayIntentBits, Partials, Events } = require("discord.js");
 require("./functions/overrides.js");
 const { config } = require("./databases.js");
-
+const { Chalk } = require("chalk");
+const customChalk = new Chalk({ level: 1 });
 
 const client = new Client({
   intents: Object.values(GatewayIntentBits),
@@ -50,8 +51,7 @@ client.getEmoji = (emojiName, fallback = "❓") => {
 };
 
 client.once(Events.ClientReady, async () => {
-  console.log(`✅ logged in as ${client.user.tag}`);
-
+  console.log(customChalk.bold.white(` [ ${client.uptime} ] Logged in as ${client.user.username}`));
   reloadEvents();
 
   // very hardcoded, you probably don't need this

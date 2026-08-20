@@ -66,19 +66,21 @@ class Semaphore {
 }
 
 /**
- * @param {string} mode "info", "warn", "err", "fatal" PLUS "", "reload", "ai", "local", "fun", "admin"
+ * @param {string} mode "info", "warn", "err", "fatal" PLUS "", "reload", "ai", "local", "fun", "admin", "util", and "ping"
  * @param {string} text "any"
  * @returns {void} nothing; instead logs text to console with colours
  */
 function logButFancy(mode, text) {
   const totalSeconds = client.uptime / 1000.0;
   const loggedButFancy =
-    mode.endsWith("reload") ? customChalk.bold.yellow :
+    mode.endsWith("reload") ? customChalk.bold.hex("#f80") :
       mode.endsWith("ai") ? customChalk.bold.magenta :
         mode.endsWith("local") ? customChalk.bold.blue :
           mode.endsWith("fun") ? customChalk.bold.green :
             mode.endsWith("admin") ? customChalk.bold.red :
-              customChalk.bold.cyan;
+              mode.endsWith("util") ? customChalk.bold.cyan:
+                mode.endsWith("ping") ? customChalk.bold.white:
+                  customChalk.bold.yellow;
 
   const pfx = customChalk.bold.white(" [ ") + loggedButFancy(totalSeconds) + customChalk.bold.white(" ] ");
   if (mode.startsWith("info")) console.log(

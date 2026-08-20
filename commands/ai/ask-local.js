@@ -2,7 +2,7 @@ const { Text } = require("../../args.js");
 const { client } = require("../../index.js");
 const { loadFeatures, incrementAIUsage, getUserSettings } = require("../../databases.js");
 const OllamaChat = require("ollama-chatting");
-const { ollamaSemaphore } = require("../../utils.js");
+const { ollamaSemaphore, logButFancy } = require("../../utils.js");
 const { User, italic } = require("discord.js");
 const fs = require("fs");
 
@@ -31,6 +31,7 @@ module.exports = {
   aliases: ["slow-ass-model", "local-ask", "ai"],
   async execute({ message, args }) {
     const features = loadFeatures();
+    logButFancy("infoai", message.author.displayName + " (" + message.author.id + ") requested local ai with args "+args)
     if (!features["smart-ai"]) return message.reply("no smart ai for now");
 
     if (cooldowns.has(message.author.id)) {
