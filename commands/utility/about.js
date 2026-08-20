@@ -6,9 +6,13 @@ const { execSync } = require("child_process");
 const { client } = require("../..");
 const { logButFancy } = require("../../utils");
 <<<<<<< HEAD
+<<<<<<< HEAD
 const { AttachmentBuilder } = require("discord.js");
 =======
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+const { AttachmentBuilder } = require("discord.js");
+>>>>>>> 966d427 (Add banner field also fix)
 
 function getCpuUsage() {
   const cpus = os.cpus();
@@ -37,6 +41,7 @@ function getGpuUsage() {
   try {
     if (os.platform() === "win32") {
 <<<<<<< HEAD
+<<<<<<< HEAD
       /* DISCLAIMER: made by Artificial Intelligence 😨 */
 
 =======
@@ -46,6 +51,10 @@ function getGpuUsage() {
       
       
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+      /* DISCLAIMER: made by Artificial Intelligence 😨 */
+
+>>>>>>> 966d427 (Add banner field also fix)
       const output = execSync(
         "wmic path win32_videocontroller get name,AdapterRAM /format:csv",
         { encoding: "utf-8" },
@@ -64,6 +73,7 @@ function getGpuUsage() {
         };
       }
     } else if (os.platform() === "linux") {
+<<<<<<< HEAD
 <<<<<<< HEAD
       /* this part was instead made by AutoTheKat Intelligence */
 
@@ -87,26 +97,45 @@ function getGpuUsage() {
 =======
       
       
+=======
+>>>>>>> 966d427 (Add banner field also fix)
       /* this part was instead made by AutoTheKat Intelligence */
-
 
       const lspci = execSync("lspci | grep -i vga", { encoding: "utf-8" });
       // this gets the video adapter. output looks like this:
       // 01:00.0 VGA compatible controller: NVIDIA Corporation AD104 [GeForce RTX 4070] (rev a1)
-      const name = lspci.match(/: (.+)/);
+      var name = lspci.match(/: (.+)/);
       // that cleans it up to look like this:
       // NVIDIA Corporation AD104 [GeForce RTX 4070] (rev a1)
+<<<<<<< HEAD
 
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+      name = name[1];
+      // for brevity i want to KILL the Corporation so
+      if (name.substring(0, 6) == "NVIDIA") {
+        name = name.split("Corporation");
+        name = name[0] + name[1].substring(1);
+      } else if (name.substring(0, 28) == "Advanced Micro Devices, Inc. ")
+        name = "AMD, Inc. " + name.substring(28);
+      else if (name.substring(0, 5) == "Intel") {
+        name = name.split("Corporation");
+        name = name[0] + name[1].substring(1);
+      }
+>>>>>>> 966d427 (Add banner field also fix)
       // Now, we need vram. This is a challenge to do driver-agnostically.
       var vramcount = 0;
       const exps = ["K", "M", "G", "T", "P", "E", "Z"];
       // Output is typically in the form of "512K" under coreutils.
 <<<<<<< HEAD
+<<<<<<< HEAD
       // as a little cheat, we can use the index of each of these,
 =======
       // as a little cheat, we can use the index of each of these, 
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+      // as a little cheat, we can use the index of each of these,
+>>>>>>> 966d427 (Add banner field also fix)
       // since they're the power of 1024 that they correspond to.
       const vramlist = execSync(
         "lspci -vs " + lspci.substring(0, 7) + ' | grep "\=.*"',
@@ -123,6 +152,7 @@ function getGpuUsage() {
         });
       return {
 <<<<<<< HEAD
+<<<<<<< HEAD
         name: name ? name : "Unknown GPU",
         vram: vramcount ? `${vramcount / 1024 ** 2} GB` : "idk",
 =======
@@ -131,6 +161,10 @@ function getGpuUsage() {
           ? `${vramcount / 1024 ** 2} GB`
           : "idk",
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+        name: name ? name : "Unknown GPU",
+        vram: vramcount ? `${vramcount / 1024 ** 2} GB` : "idk",
+>>>>>>> 966d427 (Add banner field also fix)
       };
     }
   } catch {
@@ -147,6 +181,9 @@ module.exports = {
     const packages = JSON.parse(fs.readFileSync(packagePath, "utf-8"));
     const { dependencies } = packages;
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 966d427 (Add banner field also fix)
     logButFancy(
       "infoutil",
       message.author.displayName +
@@ -155,6 +192,7 @@ module.exports = {
         ") wanted to know what i'm all about with args " +
         args,
     );
+<<<<<<< HEAD
     const depList = Object.entries(dependencies)
       .map(([name, version]) => "`" + `${name}: ${version + ","}` + "`")
 =======
@@ -165,6 +203,10 @@ module.exports = {
           '`' + `${name}: ${(version + ',')}`+ '`',
       )
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+    const depList = Object.entries(dependencies)
+      .map(([name, version]) => "`" + `${name}: ${version + ","}` + "`")
+>>>>>>> 966d427 (Add banner field also fix)
       .join("\n");
     const cpu = getCpuUsage();
     const gpu = getGpuUsage();
@@ -204,19 +246,27 @@ module.exports = {
         colour = "Yellow";
         emoji = "<:bsd:1539772410738515968>";
 <<<<<<< HEAD
+<<<<<<< HEAD
         osname = "OpenBSD";
 =======
         osname = "OpenBSD"
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+        osname = "OpenBSD";
+>>>>>>> 966d427 (Add banner field also fix)
         break;
       case "sunos":
         colour = "Orange";
         emoji = "<:bsd:1539772410738515968>";
 <<<<<<< HEAD
+<<<<<<< HEAD
         osname = "Solaris";
 =======
         osname = "Solaris"
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+        osname = "Solaris";
+>>>>>>> 966d427 (Add banner field also fix)
         break;
       case "win32":
         colour = "Blue";
@@ -225,29 +275,39 @@ module.exports = {
         break;
     }
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 966d427 (Add banner field also fix)
     const attachment = new AttachmentBuilder("databases/banner.png");
     var embw = 56;
     const embed = new EmbedBuilder()
       .setTitle("About")
       .setColor(colour)
       .setImage("attachment://banner.png")
+<<<<<<< HEAD
 =======
     const embed = new EmbedBuilder()
       .setTitle("About")
       .setColor(colour)
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+>>>>>>> 966d427 (Add banner field also fix)
       .setFooter({ text: `i'm in about ${client.guilds.cache.size} servers` })
       .addFields(
         {
           name: `**${emoji + " " + osname}** ${os.release()}`,
           value: [
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+>>>>>>> 966d427 (Add banner field also fix)
             `${osname == "Apple macOS" ? "-# (or other Darwin-based OS)\n" : "\n"}` +
               ` **Uptime: ${uptime}s**`,
             `\`CPU: ${cpu.model} (${cpu.cores} cores)`.padEnd(embw) + "`",
             `\`RAM: ${memUsed} / ${memTotal} GB`.padEnd(embw) + "`",
             `\`GPU: ${gpu.name}`.padEnd(embw) + "`",
             `\`VRM: ${gpu.vram}`.padEnd(embw) + "`",
+<<<<<<< HEAD
 =======
             (`${(osname == "Apple macOS" ? "-# (or other Darwin-based OS)\n" : "\n") }`  
           + ` **Uptime: ${uptime}s**`),
@@ -256,24 +316,34 @@ module.exports = {
             `\`  VRAM: ${gpu.vram}`.padEnd(62) + '`',
             `\`Memory: ${memUsed} / ${memTotal} GB`.padEnd(62) + '`'
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+>>>>>>> 966d427 (Add banner field also fix)
           ].join("\n"),
           inline: false,
         },
         {
           name: "Dependencies",
 <<<<<<< HEAD
+<<<<<<< HEAD
           value: depList || "No dependencies found.",
 =======
           value: (depList || "No dependencies found."),
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+          value: depList || "No dependencies found.",
+>>>>>>> 966d427 (Add banner field also fix)
           inline: true,
         },
       );
 
 <<<<<<< HEAD
+<<<<<<< HEAD
     return message.reply({ embeds: [embed], files: [attachment] });
 =======
     return message.reply({ embeds: [embed] });
 >>>>>>> 49b4344 (Log, but fancy!)
+=======
+    return message.reply({ embeds: [embed], files: [attachment] });
+>>>>>>> 966d427 (Add banner field also fix)
   },
 };
