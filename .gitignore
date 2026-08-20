@@ -3,8 +3,3 @@ tmp
 voice/
 databases/
 commands-local/
-commands/ai/dde-ai.js
-commands/admin/slowassmodel.js
-commands/fun/tuff-pfp.js
-commands/fun/tuffest-pfp.js
-commands/local-to-me
