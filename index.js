@@ -3,10 +3,6 @@ require("./functions/overrides.js");
 const { config } = require("./databases.js");
 const { Chalk } = require("chalk");
 const customChalk = new Chalk({ level: 1 });
-<<<<<<< HEAD
-
-=======
->>>>>>> 49b4344 (Log, but fancy!)
 
 const client = new Client({
   intents: Object.values(GatewayIntentBits),
