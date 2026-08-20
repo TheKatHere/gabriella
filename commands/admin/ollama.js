@@ -19,9 +19,13 @@ module.exports = {
   async execute({ message }) {
     const features = loadFeatures();
 <<<<<<< HEAD
+<<<<<<< HEAD
     logButFancy("warnadmin", message.author.displayName + " (" + message.author.id + ") is trying to start Ollama")
 =======
 >>>>>>> a52ffff (Drive-in Theatre)
+=======
+    logButFancy("warnadmin", message.author.displayName + " (" + message.author.id + ") is trying to start Ollama")
+>>>>>>> 49b4344 (Log, but fancy!)
     if (features["disable-ai"]) return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");
     if (OLLAMA_BIN === false) return await message.reply("ollama bin config is missing");
 

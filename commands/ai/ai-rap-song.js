@@ -26,9 +26,13 @@ module.exports = {
   async execute({ message, args }) {
     const features = loadFeatures();
 <<<<<<< HEAD
+<<<<<<< HEAD
     logButFancy("infoai", message.author.displayName + " (" + message.author.id + ") requested ai rap song with args "+args)
 =======
 >>>>>>> a52ffff (Drive-in Theatre)
+=======
+    logButFancy("infoai", message.author.displayName + " (" + message.author.id + ") requested ai rap song with args "+args)
+>>>>>>> 49b4344 (Log, but fancy!)
     if (features["disable-ai"]) return message.reply("*I--I can't handle this right now...*\n-# AI Features have been disabled on this instance.");
     if (!features["smart-ai"]) return message.reply("no smart ai for now");
 

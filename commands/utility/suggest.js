@@ -1,6 +1,11 @@
 const { EmbedBuilder, AttachmentBuilder, escapeMaskedLink } = require("discord.js");
 const { Text, Num, Bool, Union } = require("../../args.js");
 const { client } = require("../../index.js");
+<<<<<<< HEAD
+=======
+const { getAttachments } = require("../../utils.js");
+const { logButFancy } = require("../../utils.js");
+>>>>>>> 49b4344 (Log, but fancy!)
 
 module.exports = {
   args: [new Text({ rest: true, max: 1000 })],

@@ -5,7 +5,10 @@ const os = require("os");
 const { execSync } = require("child_process");
 const { client } = require("../..");
 const { logButFancy } = require("../../utils");
+<<<<<<< HEAD
 const { AttachmentBuilder } = require("discord.js");
+=======
+>>>>>>> 49b4344 (Log, but fancy!)
 
 function getCpuUsage() {
   const cpus = os.cpus();
@@ -33,8 +36,16 @@ function getCpuUsage() {
 function getGpuUsage() {
   try {
     if (os.platform() === "win32") {
+<<<<<<< HEAD
       /* DISCLAIMER: made by Artificial Intelligence 😨 */
 
+=======
+      
+      
+      /* DISCLAIMER: made by Artificial Intelligence 😨 */
+      
+      
+>>>>>>> 49b4344 (Log, but fancy!)
       const output = execSync(
         "wmic path win32_videocontroller get name,AdapterRAM /format:csv",
         { encoding: "utf-8" },
@@ -53,6 +64,7 @@ function getGpuUsage() {
         };
       }
     } else if (os.platform() === "linux") {
+<<<<<<< HEAD
       /* this part was instead made by AutoTheKat Intelligence */
 
       const lspci = execSync("lspci | grep -i vga", { encoding: "utf-8" });
@@ -72,11 +84,29 @@ function getGpuUsage() {
         name = name.split("Corporation");
         name = name[0] + name[1].substring(1);
       }
+=======
+      
+      
+      /* this part was instead made by AutoTheKat Intelligence */
+
+
+      const lspci = execSync("lspci | grep -i vga", { encoding: "utf-8" });
+      // this gets the video adapter. output looks like this:
+      // 01:00.0 VGA compatible controller: NVIDIA Corporation AD104 [GeForce RTX 4070] (rev a1)
+      const name = lspci.match(/: (.+)/);
+      // that cleans it up to look like this:
+      // NVIDIA Corporation AD104 [GeForce RTX 4070] (rev a1)
+
+>>>>>>> 49b4344 (Log, but fancy!)
       // Now, we need vram. This is a challenge to do driver-agnostically.
       var vramcount = 0;
       const exps = ["K", "M", "G", "T", "P", "E", "Z"];
       // Output is typically in the form of "512K" under coreutils.
+<<<<<<< HEAD
       // as a little cheat, we can use the index of each of these,
+=======
+      // as a little cheat, we can use the index of each of these, 
+>>>>>>> 49b4344 (Log, but fancy!)
       // since they're the power of 1024 that they correspond to.
       const vramlist = execSync(
         "lspci -vs " + lspci.substring(0, 7) + ' | grep "\=.*"',
@@ -92,8 +122,15 @@ function getGpuUsage() {
           vramcount = vramcount < c ? c : vramcount;
         });
       return {
+<<<<<<< HEAD
         name: name ? name : "Unknown GPU",
         vram: vramcount ? `${vramcount / 1024 ** 2} GB` : "idk",
+=======
+        name: name ? name[1] : "Unknown GPU",
+        vram: vramcount
+          ? `${vramcount / 1024 ** 2} GB`
+          : "idk",
+>>>>>>> 49b4344 (Log, but fancy!)
       };
     }
   } catch {
@@ -109,6 +146,7 @@ module.exports = {
     const packagePath = path.join(__dirname, "../../package.json");
     const packages = JSON.parse(fs.readFileSync(packagePath, "utf-8"));
     const { dependencies } = packages;
+<<<<<<< HEAD
     logButFancy(
       "infoutil",
       message.author.displayName +
@@ -119,6 +157,14 @@ module.exports = {
     );
     const depList = Object.entries(dependencies)
       .map(([name, version]) => "`" + `${name}: ${version + ","}` + "`")
+=======
+    logButFancy("infoutil", message.author.displayName + " (" + message.author.id + ") wanted to know what i'm all about with args "+args)
+    const depList = Object.entries(dependencies)
+      .map(
+        ([name, version]) =>
+          '`' + `${name}: ${(version + ',')}`+ '`',
+      )
+>>>>>>> 49b4344 (Log, but fancy!)
       .join("\n");
     const cpu = getCpuUsage();
     const gpu = getGpuUsage();
@@ -157,12 +203,20 @@ module.exports = {
       case "openbsd":
         colour = "Yellow";
         emoji = "<:bsd:1539772410738515968>";
+<<<<<<< HEAD
         osname = "OpenBSD";
+=======
+        osname = "OpenBSD"
+>>>>>>> 49b4344 (Log, but fancy!)
         break;
       case "sunos":
         colour = "Orange";
         emoji = "<:bsd:1539772410738515968>";
+<<<<<<< HEAD
         osname = "Solaris";
+=======
+        osname = "Solaris"
+>>>>>>> 49b4344 (Log, but fancy!)
         break;
       case "win32":
         colour = "Blue";
@@ -170,33 +224,56 @@ module.exports = {
         osname = "Microsoft Windows:r:";
         break;
     }
+<<<<<<< HEAD
     const attachment = new AttachmentBuilder("databases/banner.png");
     var embw = 56;
     const embed = new EmbedBuilder()
       .setTitle("About")
       .setColor(colour)
       .setImage("attachment://banner.png")
+=======
+    const embed = new EmbedBuilder()
+      .setTitle("About")
+      .setColor(colour)
+>>>>>>> 49b4344 (Log, but fancy!)
       .setFooter({ text: `i'm in about ${client.guilds.cache.size} servers` })
       .addFields(
         {
           name: `**${emoji + " " + osname}** ${os.release()}`,
           value: [
+<<<<<<< HEAD
             `${osname == "Apple macOS" ? "-# (or other Darwin-based OS)\n" : "\n"}` +
               ` **Uptime: ${uptime}s**`,
             `\`CPU: ${cpu.model} (${cpu.cores} cores)`.padEnd(embw) + "`",
             `\`RAM: ${memUsed} / ${memTotal} GB`.padEnd(embw) + "`",
             `\`GPU: ${gpu.name}`.padEnd(embw) + "`",
             `\`VRM: ${gpu.vram}`.padEnd(embw) + "`",
+=======
+            (`${(osname == "Apple macOS" ? "-# (or other Darwin-based OS)\n" : "\n") }`  
+          + ` **Uptime: ${uptime}s**`),
+            `\`   CPU: ${cpu.model} (${cpu.cores} cores)`.padEnd(62) + '`',
+            `\`   GPU: ${gpu.name}`.padEnd(62) + '`',
+            `\`  VRAM: ${gpu.vram}`.padEnd(62) + '`',
+            `\`Memory: ${memUsed} / ${memTotal} GB`.padEnd(62) + '`'
+>>>>>>> 49b4344 (Log, but fancy!)
           ].join("\n"),
           inline: false,
         },
         {
           name: "Dependencies",
+<<<<<<< HEAD
           value: depList || "No dependencies found.",
+=======
+          value: (depList || "No dependencies found."),
+>>>>>>> 49b4344 (Log, but fancy!)
           inline: true,
         },
       );
 
+<<<<<<< HEAD
     return message.reply({ embeds: [embed], files: [attachment] });
+=======
+    return message.reply({ embeds: [embed] });
+>>>>>>> 49b4344 (Log, but fancy!)
   },
 };

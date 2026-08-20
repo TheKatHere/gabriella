@@ -65,6 +65,41 @@ class Semaphore {
   }
 }
 
+<<<<<<< HEAD
+=======
+/**
+ * @param {string} mode "info", "warn", "err", "fatal" PLUS "", "reload", "ai", "local", "fun", "admin", "util", and "ping"
+ * @param {string} text "any"
+ * @returns {void} nothing; instead logs text to console with colours
+ */
+function logButFancy(mode, text) {
+  const totalSeconds = client.uptime / 1000.0;
+  const loggedButFancy =
+    mode.endsWith("reload") ? customChalk.bold.hex("#f80") :
+      mode.endsWith("ai") ? customChalk.bold.magenta :
+        mode.endsWith("local") ? customChalk.bold.blue :
+          mode.endsWith("fun") ? customChalk.bold.green :
+            mode.endsWith("admin") ? customChalk.bold.red :
+              mode.endsWith("util") ? customChalk.bold.cyan:
+                mode.endsWith("ping") ? customChalk.bold.white:
+                  customChalk.bold.yellow;
+
+  const pfx = customChalk.bold.white(" [ ") + loggedButFancy(totalSeconds) + customChalk.bold.white(" ] ");
+  if (mode.startsWith("info")) console.log(
+    pfx + customChalk.white(" " + text)
+  );
+  else if (mode.startsWith("warn")) console.log(
+    pfx + customChalk.yellow(" " + text)
+  );
+  else if (mode.startsWith("err")) console.log(
+    pfx + customChalk.red(" " + text)
+  );
+  else if (mode.startsWith("fatal")) console.log(
+    pfx + customChalk.bgRed(" " + text)
+  );
+}
+
+>>>>>>> 49b4344 (Log, but fancy!)
 const ollamaSemaphore = new Semaphore(2);
 
 module.exports = {

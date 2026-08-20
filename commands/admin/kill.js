@@ -7,10 +7,14 @@ module.exports = {
   extDescription: "Kills the bot, it will need to be restarted manually.",
   async execute({ message }) {
 <<<<<<< HEAD
+<<<<<<< HEAD
     logButFancy("fataladmin", message.author.displayName + " (" + message.author.id + ") has KILLED ME!!!!")
 =======
     logButFancy("fataladmin", "KILLED ME!!!")
 >>>>>>> a52ffff (Drive-in Theatre)
+=======
+    logButFancy("fataladmin", message.author.displayName + " (" + message.author.id + ") has KILLED ME!!!!")
+>>>>>>> 49b4344 (Log, but fancy!)
     await message.reply("☹");
     client.destroy();
   },
